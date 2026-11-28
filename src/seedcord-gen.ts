@@ -31,6 +31,7 @@ declare module '@seedcord/http' {
         'Answer with docs': { cache: undefined };
     }
     interface EmojiMap {
+        Blank: 'application';
         Caret: 'application';
         Check: 'application';
         Core: 'application';
@@ -41,6 +42,8 @@ declare module '@seedcord/http' {
         Next: 'application';
         Plugins: 'application';
         Tools: 'application';
+        TreeBranch: 'application';
+        TreeEnd: 'application';
     }
 }
 

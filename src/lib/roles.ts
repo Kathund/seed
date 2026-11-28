@@ -29,13 +29,13 @@ interface Role {
 export const ROLES = {
     member: {
         id: '1558722805435207700',
-        about: records.member.description,
+        about: 'Public member of the seedcord org',
         missing: "Not showing as member. Make it public on GitHub if you're a member.",
         has: (metadata) => metadata.member
     },
     contributor: {
         id: '1555909245894004796',
-        about: 'Has a merged PR in the seedcord monorepo',
+        about: 'Merged a PR into seedcord',
         missing: "You don't have a merged PR in the seedcord monorepo yet.",
         has: (metadata) => metadata.merged_prs > 0
     }

@@ -30,7 +30,7 @@ function copyFor(result: LinkedRolesResult<typeof records>): ResultCopy {
             return {
                 status: 200,
                 heading: 'Connected',
-                text: 'Go back to Discord and press Finish to get your roles.',
+                text: "Go back to Discord and press Finish in the window that's still open.",
                 lines: roleLines(result.connection),
                 action: { label: 'Open Discord', href: `https://discord.com/channels/${SEEDCORD_GUILD_ID}` }
             };

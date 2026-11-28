@@ -47,7 +47,7 @@ export class UnknownCommand extends TextNotice {
 
 export class RolesNotConnected extends TextNotice {
     constructor() {
-        super("**You haven't connected yet.** Click `Connect` first, then try again.");
+        super("**You haven't connected yet.** Pick a role from <id:linked-roles> to connect.");
     }
 }
 
