@@ -14,6 +14,7 @@
         "@seedcord/plugin-linked-roles": "0.2.1-next.0",
         "@seedcord/ui": "./seedcord-ui-0.2.3.tgz",
         "db0": "^0.4.2",
+        "discord-component-embed": "^1.1.1",
         "envapt": "^9.2.0",
         "lucide-react": "^1.79.0",
         "react": "^19.3.1",

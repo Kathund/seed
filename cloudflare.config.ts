@@ -14,6 +14,7 @@ export default defineConfig(({ mode = 'production' }) => ({
             DISCORD_BOT_TOKEN: bindings.secret(),
             DISCORD_CLIENT_SECRET: bindings.secret(),
             GITHUB_TOKEN: bindings.secret(),
+            GITHUB_WEBHOOK_SECRET: bindings.secret(),
             UNKNOWN_EXCEPTION_WEBHOOK_URL: bindings.secret(),
             HANDLED_EXCEPTION_WEBHOOK_URL: bindings.secret(),
             TESTING_GUILD_IDS: bindings.secret(),

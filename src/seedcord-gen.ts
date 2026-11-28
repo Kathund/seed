@@ -7,6 +7,7 @@ import type { AttachedPlugin } from '@seedcord/http';
 // prettier-ignore
 declare module '@seedcord/http' {
     interface Core {
+        github: AttachedPlugin<(typeof Bot)['github']>;
         pages: AttachedPlugin<(typeof Bot)['pages']>;
         roles: AttachedPlugin<(typeof Bot)['roles']>;
         search: AttachedPlugin<(typeof Bot)['search']>;

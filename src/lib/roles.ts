@@ -1,3 +1,4 @@
+import { isSeedcordError, SeedcordErrorCode } from '@seedcord/http';
 import { RecordType } from '@seedcord/plugin-linked-roles';
 
 import type { LinkedRoleRecords, RoleConnection } from '@seedcord/plugin-linked-roles';
@@ -49,3 +50,7 @@ export interface RoleLine {
 export function roleLines({ metadata }: RoleConnection<typeof records>): RoleLine[] {
     return Object.entries(ROLES).map(([name, role]) => ({ name, has: role.has(metadata), missing: role.missing }));
 }
+
+// push() throws this for someone who never connected or removed seed in their Authorized Apps
+export const needsConnect = (error: unknown): boolean =>
+    isSeedcordError(error, 'SeedcordError', SeedcordErrorCode.PluginOAuthLoginNeeded);

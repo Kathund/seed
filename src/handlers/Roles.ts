@@ -1,18 +1,8 @@
-import {
-    ButtonHandler,
-    ButtonRoute,
-    Cooldown,
-    Emojis,
-    Gated,
-    isSeedcordError,
-    SeedcordErrorCode,
-    SlashHandler,
-    SlashRoute
-} from '@seedcord/http';
+import { ButtonHandler, ButtonRoute, Cooldown, Emojis, Gated, SlashHandler, SlashRoute } from '@seedcord/http';
 
 import { RolesCard, RolesRefreshId, WHERE_TO_CLAIM } from '#components/RolesCard';
 import { RolesNotConnected, RolesRefused } from '#lib/notices';
-import { roleLines } from '#lib/roles';
+import { needsConnect, roleLines } from '#lib/roles';
 
 @SlashRoute('roles')
 export class Roles extends SlashHandler<'roles'> {
@@ -27,10 +17,7 @@ export class RolesRefresh extends ButtonHandler<[typeof RolesRefreshId]> {
     public async execute(): Promise<void> {
         await this.defer();
         const result = await this.core.roles.push(this.user.id).catch((error: unknown) => {
-            if (isSeedcordError(error, 'SeedcordError', SeedcordErrorCode.PluginOAuthLoginNeeded)) {
-                throw new RolesNotConnected();
-            }
-            throw error;
+            throw needsConnect(error) ? new RolesNotConnected() : error;
         });
         if (result.kind === 'refused') throw new RolesRefused(result.message);
 

@@ -57,6 +57,7 @@ This opens a tunnel for Discord and hot reloads your changes. Run `bun run check
 | `DISCORD_BOT_TOKEN` | yes |
 | `DISCORD_CLIENT_SECRET` | yes, from the app's OAuth2 page |
 | `GITHUB_TOKEN` | yes, a fine-grained token with read-only access to public repositories |
+| `GITHUB_WEBHOOK_SECRET` | yes, the secret on the seedcord repo's pull request webhook |
 | `UNKNOWN_EXCEPTION_WEBHOOK_URL` | no |
 | `HANDLED_EXCEPTION_WEBHOOK_URL` | no |
 | `TESTING_GUILD_IDS` | no, empty deploys your commands globally |
