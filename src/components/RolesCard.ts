@@ -2,9 +2,7 @@ import { ButtonBuilder } from '@discordjs/builders';
 import { BuilderComponent, CustomId, Emojis } from '@seedcord/http';
 import { ButtonStyle, SeparatorSpacingSize } from 'discord-api-types/v10';
 
-import { records, ROLE_IDS } from '#lib/roles';
-
-import type { RoleKey } from '#lib/roles';
+import { ROLES } from '#lib/roles';
 
 export const RolesRefreshId = new CustomId('roles-refresh');
 
@@ -37,9 +35,7 @@ export class RolesCard extends BuilderComponent<'container'> {
     }
 
     private static about(): string {
-        const lines = (Object.keys(records) as RoleKey[]).map(
-            (key) => `<@&${ROLE_IDS[key]}>${Emojis.Dot}${records[key].description}`
-        );
+        const lines = Object.values(ROLES).map(({ id, about }) => `<@&${id}>${Emojis.Dot}${about}`);
         return ['## Roles', ...lines].join('\n');
     }
 }

@@ -1,7 +1,7 @@
 import { LinkedRoles } from '@seedcord/plugin-linked-roles';
 import { ConnectionService } from 'discord-api-types/v10';
 
-import { hasMergedPullRequest, isPublicOrgMember } from '#lib/github';
+import { isPublicOrgMember, mergedPullRequests } from '#lib/github';
 import { records } from '#lib/roles';
 import { rolesResultPage } from '#src/pages/RolesResult';
 
@@ -16,11 +16,11 @@ export const Roles = LinkedRoles.with({
             return { refuse: "I couldn't find a GitHub account on your Discord. Add it in Settings → Connections." };
         }
 
-        const [member, contributor] = await Promise.all([
+        const [member, mergedPrs] = await Promise.all([
             isPublicOrgMember(github.name),
-            hasMergedPullRequest(github.name)
+            mergedPullRequests(github.name)
         ]);
-        return { platformName: 'GitHub', platformUsername: github.name, metadata: { member, contributor } };
+        return { platformName: 'seedcord', metadata: { member, merged_prs: mergedPrs } };
     },
     onResult: rolesResultPage
 });

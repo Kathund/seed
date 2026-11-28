@@ -9,24 +9,36 @@ export const records = {
         name: 'member',
         description: 'Shows up as a public member of the seedcord org on GitHub'
     },
-    contributor: {
-        type: RecordType.BooleanEqual,
-        name: 'contributor',
-        description: 'Has a merged PR in the seedcord monorepo'
+    merged_prs: {
+        type: RecordType.IntegerGreaterThanOrEqual,
+        name: 'merged PRs to seedcord', // cuz integer record looks like "<value> <name>"
+        description: 'Merged PRs needed'
     }
 } as const satisfies LinkedRoleRecords;
 
-export type RoleKey = keyof typeof records;
+type Metadata = RoleConnection<typeof records>['metadata'];
 
-export const ROLE_IDS: Record<RoleKey, Snowflake> = {
-    member: '1558722805435207700',
-    contributor: '1555909245894004796'
-};
+interface Role {
+    id: Snowflake;
+    about: string;
+    missing: string;
+    has(metadata: Metadata): boolean;
+}
 
-const MISSING: Record<RoleKey, string> = {
-    member: "Not showing as a public org member. If you're in the org, make it public on GitHub.",
-    contributor: "You don't have a merged PR in the seedcord monorepo yet."
-};
+export const ROLES = {
+    member: {
+        id: '1558722805435207700',
+        about: records.member.description,
+        missing: "Not showing as member. Make it public on GitHub if you're a member.",
+        has: (metadata) => metadata.member
+    },
+    contributor: {
+        id: '1555909245894004796',
+        about: 'Has a merged PR in the seedcord monorepo',
+        missing: "You don't have a merged PR in the seedcord monorepo yet.",
+        has: (metadata) => metadata.merged_prs > 0
+    }
+} satisfies Record<string, Role>;
 
 export interface RoleLine {
     name: string;
@@ -35,9 +47,5 @@ export interface RoleLine {
 }
 
 export function roleLines({ metadata }: RoleConnection<typeof records>): RoleLine[] {
-    return (Object.keys(records) as RoleKey[]).map((key) => ({
-        name: records[key].name,
-        has: metadata[key],
-        missing: MISSING[key]
-    }));
+    return Object.entries(ROLES).map(([name, role]) => ({ name, has: role.has(metadata), missing: role.missing }));
 }

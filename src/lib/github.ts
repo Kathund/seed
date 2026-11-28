@@ -27,10 +27,10 @@ export async function isPublicOrgMember(login: string): Promise<boolean> {
     return await failed(response);
 }
 
-export async function hasMergedPullRequest(login: string): Promise<boolean> {
+export async function mergedPullRequests(login: string): Promise<number> {
     const query = `repo:${REPO} is:pr is:merged author:${login}`;
     const response = await github(`/search/issues?per_page=1&q=${encodeURIComponent(query)}`);
     if (!response.ok) return await failed(response);
     const { total_count: merged } = await response.json<{ total_count: number }>();
-    return merged > 0;
+    return merged;
 }

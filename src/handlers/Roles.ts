@@ -35,7 +35,7 @@ export class RolesRefresh extends ButtonHandler<[typeof RolesRefreshId]> {
         if (result.kind === 'refused') throw new RolesRefused(result.message);
 
         const lines = roleLines(result.connection).map(({ name, has, missing }) =>
-            has ? `${Emojis.Check} **${name}**` : `${Emojis.Cross} **${name}**: ${missing}`
+            has ? `${Emojis.Check} **${name}**` : `${Emojis.Cross} **${name}** (${missing})`
         );
         await this.edit([...lines, `\n${WHERE_TO_CLAIM}`].join('\n'));
     }
