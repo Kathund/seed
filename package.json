@@ -53,7 +53,7 @@
         "@seedcord/brand": "./seedcord-brand-0.0.0.tgz",
         "@seedcord/docs-search": "./seedcord-docs-search-0.0.0.tgz",
         "@seedcord/http": "0.15.0-next.0",
-        "@seedcord/plugin-linked-roles": "0.2.1-next.0",
+        "@seedcord/plugin-linked-roles": "0.2.1-next.1",
         "@seedcord/ui": "./seedcord-ui-0.2.3.tgz",
         "db0": "^0.4.2",
         "discord-component-embed": "^1.1.1",

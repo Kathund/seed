@@ -29,8 +29,6 @@ export class Github extends Plugin {
     // saving GitHub login to Discord user ID mapping for later use
     private readonly accounts = this.kv.collection<string>('accounts');
 
-    public init(): void {}
-
     public async isPublicOrgMember(login: string): Promise<boolean> {
         const response = await Github.api(`/orgs/${ORG}/public_members/${encodeURIComponent(login)}`);
         if (response.status === PUBLIC_MEMBER) return true;

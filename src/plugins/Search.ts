@@ -70,7 +70,7 @@ export class Search extends Plugin {
 
     declare referenceIndex: SearchResults;
 
-    public async init(): Promise<void> {
+    public override async init(): Promise<void> {
         this.referenceIndex = await this.referenceSearch.results();
     }
 
