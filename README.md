@@ -34,7 +34,7 @@ The app emoji commands only work for me.
 
 ### Roles
 
-- `/roles`: only works in the seedcord server. Connect your GitHub to get **Org member** if you're a public member of the org, and **Contributor** once you have a merged PR. Grab them from Linked Roles in the server menu. `Refresh` checks GitHub again.
+- `/roles`: only works in the seedcord server. Connect your GitHub to get **member** if you're a public member of the org, and **contributor** once you have a merged PR. Grab them from Linked Roles in the server menu. `Refresh` checks GitHub again.
 
 ## Running it
 
